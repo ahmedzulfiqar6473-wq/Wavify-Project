@@ -242,7 +242,7 @@ body {
   flex: 1;
   overflow-y: auto;
   padding: 30px;
-  background: linear-gradient(to bottom, #3b1f00, #000);
+  background: linear-gradient(to bottom, #3a1148, #000);
 }
 
 .content::-webkit-scrollbar {
@@ -294,7 +294,7 @@ section {
 }
 
 .scroll-buttons button:hover {
-  background: #1db954;
+  background: #d956dd;
   color: black;
   transform: scale(1.1);
 }
@@ -429,7 +429,7 @@ section {
   right: 10px;
   width: 55px;
   height: 55px;
-  background: #1db954;
+  background: #d956dd;
   border-radius: 50%;
   display: flex;
   justify-content: center;
@@ -484,7 +484,7 @@ section {
 }
 .modal-btn:hover {
   transform: scale(1.04);
-  background: #1ed760;
+  background: #e57be8;
 }
 
 .close-btn:hover {
@@ -636,7 +636,7 @@ section {
 
 @media (max-width: 900px) {
   .sidebar {
-    display: none;
+    padding: 16px 12px;
   }
 
   .search-box {
@@ -675,7 +675,7 @@ section {
   bottom: 30px;
   left: 50%;
   transform: translateX(-50%) translateY(20px);
-  background: #1db954;
+  background: #d956dd;
   color: black;
   padding: 12px 28px;
   border-radius: 8px;
@@ -716,7 +716,7 @@ section {
 /* MODAL SWITCH LINK */
 /* ====================================== */
 .modal-switch span {
-  color: #1db954;
+  color: #d956dd;
   cursor: pointer;
   font-weight: bold;
   text-decoration: underline;
@@ -724,7 +724,7 @@ section {
 }
 
 .modal-switch span:hover {
-  color: #1ed760;
+  color: #e57be8;
 }
 #Homepage {
   flex: 1;
@@ -776,7 +776,7 @@ section {
 }
 
 .category-back-btn:hover {
-  color: #1db954;
+  color: #d956dd;
 }
 
 .category-title {
@@ -905,7 +905,7 @@ section {
   transform: translateY(-50%) scale(0.8);
   width: 34px;
   height: 34px;
-  background: #1db954;
+  background: #d956dd;
   border-radius: 50%;
   display: flex;
   justify-content: center;
@@ -1035,7 +1035,7 @@ section {
   transform: translateY(-50%) scale(0.8);
   width: 38px;
   height: 38px;
-  background: #1db954;
+  background: #d956dd;
   border-radius: 50%;
   display: flex;
   justify-content: center;
@@ -1199,7 +1199,7 @@ section {
 }
 
 .playlist-owner i {
-  color: #1db954;
+  color: #d956dd;
   font-size: 18px;
 }
 
@@ -1463,14 +1463,14 @@ section {
 }
 
 .pl-add-btn.added {
-  background: #1db954;
-  border-color: #1db954;
+  background: #d956dd;
+  border-color: #d956dd;
   color: black;
 }
 .pl-track-play {
   width: 38px;
   height: 38px;
-  background: #1db954;
+  background: #d956dd;
   border: none;
   border-radius: 50%;
   color: black;
@@ -2097,7 +2097,7 @@ section {
 }
 
 .np-queue-item.active .np-queue-title {
-  color: #1db954;
+  color: #d956dd;
 }
 
 .np-queue-artist {
@@ -2126,7 +2126,7 @@ section {
 
 .np-playing-bars span {
   width: 3px;
-  background: #1db954;
+  background: #d956dd;
   border-radius: 2px;
   animation: npBars 0.8s ease-in-out infinite alternate;
 }
@@ -2151,7 +2151,7 @@ section {
   border-radius: 12px;
   filter: blur(30px);
   opacity: 0.35;
-  background: #1db954;
+  background: #d956dd;
   z-index: 0;
   transition: background 1s ease;
   pointer-events: none;
@@ -2162,3 +2162,303 @@ section {
   position: relative;
   z-index: 1;
 }
+
+/* ====================================== */
+/* ===== WAVYFY — SRS COMPLETION ADDITIONS ===== */
+/* ====================================== */
+
+/* ---------- Navbar: user greeting + logout (FR-02) ---------- */
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.user-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.logout-btn {
+  background: #1f1f1f;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 20px;
+  padding: 9px 18px;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+.logout-btn:hover { background: #d956dd; border-color: #d956dd; transform: scale(1.04); }
+
+.search-box { margin: 0; }
+
+/* ---------- Generic helpers ---------- */
+.empty-msg {
+  color: #b3b3b3;
+  padding: 18px 6px;
+  font-size: 15px;
+  width: 100%;
+}
+.loading-indicator {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #b3b3b3;
+  padding: 18px 6px;
+}
+.spinner {
+  width: 26px;
+  height: 26px;
+  border: 3px solid #333;
+  border-top-color: #d956dd;
+  border-radius: 50%;
+  animation: wv-spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes wv-spin { to { transform: rotate(360deg); } }
+
+.retry-btn {
+  margin: 4px 6px 12px;
+  background: #d956dd;
+  border: none;
+  color: #000;
+  font-weight: 700;
+  border-radius: 20px;
+  padding: 9px 22px;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.2s;
+}
+.retry-btn:hover { transform: scale(1.05); background: #e57be8; }
+
+/* Hide placeholder icon artifacts of missing images */
+.image-box { background: linear-gradient(135deg, #2b2b2b, #1a1a1a); }
+.recent-item, .pl-track-img, .np-queue-img, .dd-thumb { background: #2b2b2b; }
+
+/* Now playing highlight on cards / rows */
+.card.now-playing h4,
+.recent-item.now-playing span,
+.pl-track-row.now-playing .pl-track-title { color: #d956dd; }
+.card.now-playing { box-shadow: 0 0 0 2px #d956dd inset; }
+
+/* Cards in wrapped grids (category page, search results) */
+.category-content .card-container { flex-wrap: wrap; overflow-x: visible; cursor: default; }
+.results-heading {
+  font-size: 22px;
+  margin: 0 0 14px;
+  width: 100%;
+}
+.results-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-bottom: 34px;
+}
+#searchResults {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0;
+  padding: 30px 30px 120px;
+  align-content: stretch;
+}
+.search-page-results { padding: 0 40px 120px; }
+.dropdown-item .dd-thumb-round { border-radius: 50%; }
+
+/* ---------- Player bar additions ---------- */
+.player-right { width: auto; min-width: 260px; gap: 8px; }
+.player-right .ctrl-btn { font-size: 16px; }
+.player-left { min-width: 220px; }
+body.player-visible .content,
+body.player-visible .search-page,
+body.player-visible .category-page,
+body.player-visible .artist-page,
+body.player-visible .playlist-page { padding-bottom: 120px !important; }
+body.player-visible .sidebar { padding-bottom: 110px; }
+body.player-visible .np-inner { padding-bottom: 100px; }
+
+/* ---------- Sidebar ---------- */
+.sidebar-thumb {
+  width: 44px; height: 44px;
+  background: #333;
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.sidebar-thumb-img { width: 44px; height: 44px; object-fit: cover; }
+.playlist-item.active { background: #2a2a2a; }
+.sidebar-resize-handle {
+  position: fixed; top: 0; height: 100%; width: 5px;
+  cursor: col-resize; background: transparent; z-index: 9998;
+  transition: background 0.2s;
+}
+.sidebar-resize-handle:hover, .sidebar-resize-handle.active { background: #d956dd; }
+
+/* ---------- YouTube modal (FR-06) ---------- */
+.yt-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding-bottom: 90px;
+}
+.yt-modal.show { display: flex; }
+.yt-modal-box {
+  width: min(860px, 92vw);
+  background: #181818;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+}
+.yt-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid #282828;
+}
+.yt-modal-title { font-weight: 700; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.yt-modal-close {
+  width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
+  background: none; border: none; color: #b3b3b3; font-size: 20px; cursor: pointer;
+  transition: color 0.2s, transform 0.2s;
+}
+.yt-modal-close:hover { color: #fff; transform: scale(1.15); }
+.yt-frame-wrap { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.yt-frame-wrap iframe, .yt-frame-wrap #ytPlayerMount { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.yt-status {
+  position: absolute; inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 14px;
+  background: #0d0d0d;
+  color: #ddd;
+  text-align: center;
+  padding: 20px;
+  z-index: 2;
+}
+.yt-status a {
+  background: #d956dd; color: #000; font-weight: 700;
+  padding: 10px 22px; border-radius: 22px; text-decoration: none;
+}
+.yt-status a:hover { background: #e57be8; }
+
+/* ---------- Artist page (FR-14) ---------- */
+.artist-page {
+  position: absolute;
+  top: 80px; left: 0; right: 0; bottom: 0;
+  background: #121212;
+  z-index: 28;
+  overflow-y: auto;
+}
+.artist-hero {
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+  padding: 40px;
+  min-height: 280px;
+  background: linear-gradient(to bottom, #5a1d63 0%, #252525 100%);
+}
+.artist-hero-img {
+  width: 210px; height: 210px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #2b2b2b;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  flex-shrink: 0;
+}
+.artist-hero-meta h1 {
+  font-size: 68px;
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: 1.05;
+  margin: 8px 0;
+}
+.artist-badge { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.artist-badge i { color: #7cc4ff; }
+.artist-listeners { color: #ddd; font-size: 15px; }
+.artist-body { padding: 24px 40px 40px; }
+.artist-actions { margin-bottom: 10px; }
+.artist-play-all {
+  width: 58px; height: 58px; border-radius: 50%;
+  background: #d956dd; color: #000; border: none; font-size: 22px; cursor: pointer;
+  transition: transform 0.15s, background 0.2s;
+}
+.artist-play-all:hover { transform: scale(1.08); background: #e57be8; }
+.artist-section-title { font-size: 24px; margin: 22px 0 12px; }
+.artist-tracks { display: flex; flex-direction: column; gap: 4px; }
+.artist-bio {
+  color: #b3b3b3; line-height: 1.7; max-width: 820px; font-size: 15px;
+}
+
+/* ---------- Playlist page: Play All (FR-26) ---------- */
+.play-all-btn {
+  background: #d956dd;
+  color: #000;
+  border: none;
+  border-radius: 24px;
+  padding: 11px 28px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.15s, background 0.2s;
+}
+.play-all-btn:hover { transform: scale(1.05); background: #e57be8; }
+.playlist-cover { cursor: pointer; overflow: hidden; }
+.playlist-cover img { width: 100%; height: 100%; object-fit: cover; }
+.playlist-name-display { cursor: text; }
+
+/* ---------- Responsive: acceptable degradation below 1280px (NFR-20) ---------- */
+@media (max-width: 1100px) {
+  .search-wrapper, .search-input-box { width: 300px; }
+  .recent-grid { grid-template-columns: 1fr; }
+  .artist-hero-meta h1 { font-size: 44px; }
+  .category-header h1 { font-size: 48px; }
+  .now-playing-sidebar.open { position: fixed; right: 0; top: 0; bottom: 0; z-index: 9000; }
+}
+@media (max-width: 800px) {
+  .sidebar { width: 200px !important; min-width: 200px; }
+  .player-right .volume-bar, .player-left { display: none; }
+  .user-name { display: none; }
+}
+
+/* ---------- Sidebar playlist rows ---------- */
+.sidebar-row { display: flex; align-items: center; gap: 12px; }
+.sidebar-text { flex: 1; min-width: 0; }
+.sidebar-thumb-icon { color: #aaa; font-size: 16px; }
+
+/* ---------- Playlist page: Add songs ---------- */
+.add-songs-btn {
+  background: transparent; color: #fff; border: 1px solid #777; border-radius: 24px;
+  padding: 10px 22px; font-size: 15px; font-weight: 700; cursor: pointer;
+  display: flex; align-items: center; gap: 10px;
+  transition: border-color 0.2s, transform 0.15s;
+}
+.add-songs-btn:hover { border-color: #d956dd; transform: scale(1.05); }
+
+/* ---------- Cross-browser (NFR-18) ---------- */
+.progress-bar::-moz-range-thumb, .volume-bar::-moz-range-thumb {
+  width: 12px; height: 12px; border: 0; border-radius: 50%; background: #fff; cursor: pointer;
+}
+@supports not (aspect-ratio: 1) {   /* Safari 14 */
+  .yt-frame-wrap { height: 0; padding-top: 56.25%; }
+  .np-art, .np-art-placeholder { height: 280px; }
+}
+
+.pl-find-close { min-width: 28px; min-height: 28px; }
+
+/* keep toasts above the player bar */
+body.player-visible .toast-notification { bottom: 106px; }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Waviify | Log in</title>
+  <title>Wavyfy | Log in</title>
   <link rel="stylesheet" href="style.css" />
   <script src="https://kit.fontawesome.com/2dbca3aa8b.js" crossorigin="anonymous"></script>
 </head>
@@ -12,12 +12,12 @@
   <main class="auth-card">
     <div class="auth-logo">
       <i class="fa-solid fa-wave-square"></i>
-      <span>Waviify</span>
+      <span>Wavyfy</span>
     </div>
 
     <!-- LOGIN FORM -->
     <form id="loginForm" class="auth-form" novalidate>
-      <h1>Log in to Waviify</h1>
+      <h1>Log in to Wavyfy</h1>
 
       <div class="field">
         <label for="loginEmail">Email</label>
@@ -43,7 +43,7 @@
 
     <!-- SIGNUP FORM -->
     <form id="signupForm" class="auth-form hidden" novalidate>
-      <h1>Sign up for Waviify</h1>
+      <h1>Sign up for Wavyfy</h1>
 
       <div class="field">
         <label for="signupName">Name</label>
@@ -73,6 +73,11 @@
     </form>
   </main>
 
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="cloud.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

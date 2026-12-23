@@ -1,74 +1,28 @@
-# Waviify
+# Wavyfy — Music Streaming Web App
 
-Waviify is a music streaming web app built with HTML, CSS and JavaScript. Users can sign up, log in, browse songs by category, search, build their own playlists and play music through a built in player.
+Vanilla HTML5 / CSS3 / JavaScript SPA (no build tools). Open with VS Code **Live Server** or any static server.
 
-The project runs fully in the browser. There is no backend, so accounts are saved in `localStorage`.
+## Files
+- `index.html` + `script.js` + `style.css` — login / sign-up
+- `dashboard.html` + `script2.js` + `style2.css` — the app
 
-## Features
+## Setup 
+1. **Assets:** `songs/` and `images/` are included. There is no local audio file
+   for **Tum** (`songs/tum.aac`) or **Bhool** (`songs/bhool.mp3`); add files with
+   those names to play them locally.
+2. **Artist page:** bio from Wikipedia, songs from Audius (add your free key as AUDIUS_API_KEY in script2.js).
 
-* Login and signup page with form validation and a show/hide password option
-* Dashboard protected by login. Visitors who are not logged in are redirected to the login page
-* Home page with Trending Songs, Popular Artists and Recently Played sections
-* Browse page with categories such as Desi, Pop, Hip Hop, Punjabi and K Pop
-* Search bar to find songs quickly
-* Playlists: create, rename, add a cover photo, add or remove songs, and delete
-* Bottom player bar with play, pause, next, previous, progress and volume controls
-* Now Playing sidebar with the current song and the upcoming queue
-* Resizable sidebar
+## Optional
+- `yt: "VIDEO_ID"` on any song in `songsDatabase` makes it play in the YouTube modal.
+- `YOUTUBE_API_KEY` lets the app search YouTube automatically for songs with no
+  local file (e.g. online artist tracks). Without it, a "Search on YouTube" link is shown.
 
-## Built With
+## Notes
+- Run it over `http://` (Live Server). YouTube playback does not work from a `file://` page.
+- Educational and Documentary songs, and the fallback for "Believer", play through YouTube
+  without any API key.
+- Login / sign-up is a browser-only demo (not required by the SRS).
 
-* HTML5
-* CSS3
-* JavaScript (ES6)
-* Font Awesome for icons
-
-## Project Structure
-
-```
-index.html        Login and signup page
-style.css         Styles for the login page
-script.js         Login and signup logic
-dashboard.html    Main application page
-style2.css        Styles for the dashboard
-script2.js        Dashboard logic
-images/           Cover art, artist photos and category images
-songs/            Audio files
-```
-
-## Getting Started
-
-Clone the repository:
-
-```bash
-git clone https://github.com/<your-username>/<your-repo-name>.git
-cd <your-repo-name>
-```
-
-Open `index.html` in your browser. You can also serve the folder with a local server, for example:
-
-```bash
-python -m http.server 5500
-```
-
-Then open `http://localhost:5500` in your browser.
-
-Create an account on the login page and you will be taken to the dashboard. An internet connection is required to load the Font Awesome icons.
-
-## Authentication
-
-Signup details are stored in the browser's `localStorage`, and passwords are hashed with SHA-256 before they are saved. After a successful login, a session entry is stored and the user is redirected to `dashboard.html`. Logging out removes that session.
-
-This setup is meant for learning and demonstration only. A production application should use a proper backend for authentication.
-
-## Planned Improvements
-
-* Backend and database for user accounts
-* Permanent storage for playlists
-* Shuffle and repeat modes
-* Liked songs and a personal library
-* Better layout for mobile screens
-
-## License
-
-This project is for educational use. Songs and images belong to their respective owners.
+## Playback logic
+Song with `src` -> HTML5 audio. If the file is missing/fails, or the song has no
+`src` -> YouTube modal.

@@ -1,5 +1,5 @@
 // ======================================
-// WAVIIFY — LOGIN / SIGNUP LOGIC
+// WAVYFY — LOGIN / SIGNUP LOGIC
 // (frontend-only demo: users are kept in localStorage)
 // ======================================
 
@@ -7,9 +7,21 @@ const USERS_KEY   = "waviify_users";
 const SESSION_KEY = "waviify_session";
 const DASHBOARD   = "dashboard.html";
 
-// Already logged in? Go straight to the dashboard
-if (localStorage.getItem(SESSION_KEY)) {
+// Already logged in? Go straight to the dashboard.
+// A damaged session value is removed, otherwise the two pages redirect forever.
+function hasValidSession() {
+  try {
+    const session = JSON.parse(localStorage.getItem(SESSION_KEY));
+    return !!session && typeof session === "object";
+  } catch (e) {
+    return false;
+  }
+}
+
+if (hasValidSession()) {
   window.location.replace(DASHBOARD);
+} else {
+  localStorage.removeItem(SESSION_KEY);
 }
 
 const loginForm      = document.getElementById("loginForm");
@@ -60,12 +72,22 @@ function startSession(email, name) {
   window.location.href = DASHBOARD;
 }
 
+// ---------- Firebase errors ----------
+function cloudError(e) {
+  const messages = {
+    "auth/email-already-in-use": "An account with this email already exists. Please log in.",
+    "auth/invalid-credential": "Incorrect email or password.",
+    "auth/network-request-failed": "No internet connection.",
+  };
+  return messages[e.code] || "Something went wrong: " + (e.code || e.message);
+}
+
 // ---------- switch forms ----------
 document.getElementById("showSignup").addEventListener("click", () => {
   clearErrors();
   loginForm.classList.add("hidden");
   signupForm.classList.remove("hidden");
-  document.title = "Waviify | Sign up";
+  document.title = "Wavyfy | Sign up";
   signupName.focus();
 });
 
@@ -73,7 +95,7 @@ document.getElementById("showLogin").addEventListener("click", () => {
   clearErrors();
   signupForm.classList.add("hidden");
   loginForm.classList.remove("hidden");
-  document.title = "Waviify | Log in";
+  document.title = "Wavyfy | Log in";
   loginEmail.focus();
 });
 
@@ -103,6 +125,12 @@ loginForm.addEventListener("submit", async (e) => {
   if (!isValidEmail(email)) {
     loginEmail.classList.add("invalid");
     return showError(loginError, "Please enter a valid email address.");
+  }
+
+  if (window.cloud) {
+    try { startSession(email, await cloud.login(email, password)); }
+    catch (err) { showError(loginError, cloudError(err)); }
+    return;
   }
 
   const user = getUsers()[email];
@@ -141,6 +169,12 @@ signupForm.addEventListener("submit", async (e) => {
   if (password.length < 6) {
     signupPassword.classList.add("invalid");
     return showError(signupError, "Password must be at least 6 characters.");
+  }
+
+  if (window.cloud) {
+    try { startSession(email, await cloud.signup(name, email, password)); }
+    catch (err) { showError(signupError, cloudError(err)); }
+    return;
   }
 
   const users = getUsers();
